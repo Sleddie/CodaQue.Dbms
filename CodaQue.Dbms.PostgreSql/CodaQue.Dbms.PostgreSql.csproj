@@ -13,7 +13,8 @@
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <RepositoryUrl>https://github.com/Sleddie/CodaQue.Dbms</RepositoryUrl>
     <PackageReleaseNotes># v1.0
-New name for the project.</PackageReleaseNotes>
+New name for the project.
+Multiple target frameworks supported.</PackageReleaseNotes>
     <PackageTags>codaque;sql;database;dbms;database-provider;postgresql;npgsql</PackageTags>
   </PropertyGroup>
 
