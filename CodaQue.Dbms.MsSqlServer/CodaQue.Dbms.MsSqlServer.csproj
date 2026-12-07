@@ -1,10 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net10.0;net8.0;net6.0;net5.0;netcoreapp3.0;netstandard2.1</TargetFrameworks>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.2</Version>
+    <Version>1.0</Version>
     <Authors>Sleddie</Authors>
     <Copyright>Copyright (c) 2026 Sleddie</Copyright>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -12,7 +12,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <RepositoryUrl>https://github.com/Sleddie/CodaQue.Dbms</RepositoryUrl>
-    <PackageReleaseNotes># v0.2
+    <PackageReleaseNotes># v1.0
 DBMS provider adapter for Microsoft SQL Server provider.
 New name for the project.
 Multiple target frameworks supported.</PackageReleaseNotes>
@@ -20,8 +20,32 @@ Multiple target frameworks supported.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
-	  <PackageReference Include="EcoSQL.Connect" Version="2.0.1" />
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+	<PackageReference Include="EcoSQL.Connect" Version="2.0.1" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp'">
+    <PackageReference Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '10.0'))"
+					  Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <PackageReference Condition="$([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '10.0')) AND $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '8.0'))"
+					  Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageReference Condition="$([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '8.0')) AND $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '6.0'))"
+					  Include="Microsoft.Data.SqlClient" Version="5.2.3" />
+	<PackageReference Condition="$([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '6.0')) AND $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '2.0'))"
+				      Include="Microsoft.Data.SqlClient" Version="6.1.8" />
+	<PackageReference Condition="$([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '2.0')) AND $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '1.0'))"
+					  Include="System.Data.SqlClient" Version="4.8.6" />
+  </ItemGroup>
+	
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <PackageReference Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '4.6.2'))"
+					  Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+  </ItemGroup>
+	
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' != '.NETCoreApp' AND '$(TargetFrameworkIdentifier)' != '.NETFramework' AND '$(TargetFrameworkIdentifier)' == '.NETStandard'">
+    <PackageReference Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '2.0'))"
+					  Include="Microsoft.Data.SqlClient" Version="6.1.8" />
+	<PackageReference Condition="$([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '2.0')) AND $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '1.2'))"
+					  Include="System.Data.SqlClient" Version="4.8.6" />
   </ItemGroup>
 
   <ItemGroup>
