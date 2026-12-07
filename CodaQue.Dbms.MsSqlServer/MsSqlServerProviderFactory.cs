@@ -1,5 +1,8 @@
-﻿using CodaQue.Connect;
+﻿//using CodaQue.Connect;
+using EcoSQL.Connect; // intermediate
+using EcoSQL.Dbms; // intermediate
 using Microsoft.Data.SqlClient;
+using System;
 using System.Data.Common;
 
 namespace CodaQue.Dbms.MsSqlServer
