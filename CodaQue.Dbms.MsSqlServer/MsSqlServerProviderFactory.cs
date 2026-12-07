@@ -1,9 +1,13 @@
 ﻿//using CodaQue.Connect;
 using EcoSQL.Connect; // intermediate
 using EcoSQL.Dbms; // intermediate
-using Microsoft.Data.SqlClient;
 using System;
 using System.Data.Common;
+#if NETCOREAPP2_0_OR_GREATER || NET462_OR_GREATER || NETSTANDARD2_0_OR_GREATER
+using Microsoft.Data.SqlClient;
+#else
+using System.Data.SqlClient;
+#endif
 
 namespace CodaQue.Dbms.MsSqlServer
 {
@@ -37,12 +41,12 @@ namespace CodaQue.Dbms.MsSqlServer
 #if NET5_0_OR_GREATER
             var connectionStringBuilder = GetDbConnectionStringBuilder();
 #else
-
             if (!(GetDbConnectionStringBuilder() is SqlConnectionStringBuilder connectionStringBuilder))
                 return "";
 #endif
 
             connectionStringBuilder.DataSource = parameters.DataSource;
+            connectionStringBuilder.InitialCatalog = parameters.Database;
             connectionStringBuilder.UserID = parameters.Username;
             connectionStringBuilder.Password = parameters.Password;
 
