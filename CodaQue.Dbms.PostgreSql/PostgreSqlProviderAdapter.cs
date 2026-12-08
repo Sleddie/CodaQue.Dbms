@@ -38,19 +38,19 @@ namespace CodaQue.Dbms.PostgreSql
             if (parameters.Port is null || parameters.Port < 0)
             {
                 parameters.Port = 5432;
-                validationMessage += $"Port is not specified. The default port 5432 will be used.";
+                validationMessage += $"Port is not specified. The default port 5432 will be used.{Environment.NewLine}";
             }
 
             if (string.IsNullOrWhiteSpace(parameters.Database))
             {
-                validationMessage += $"Database name is not specified.";
+                validationMessage += $"Database name is not specified.{Environment.NewLine}";
                 isValid = false;
             }
 
             if (string.IsNullOrWhiteSpace(parameters.Username))
             {
                 parameters.Username = "postgres";
-                validationMessage += $"User name is not specified. The default username \'postgres\' will be used.";
+                validationMessage += $"User name is not specified. The default username \'postgres\' will be used.{Environment.NewLine}";
             }
 
             return isValid;
