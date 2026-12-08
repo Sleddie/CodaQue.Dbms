@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0;net8.0;net6.0;net5.0;netcoreapp3.0;netstandard2.1</TargetFrameworks>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.0</Version>
+    <Version>1.0.1</Version>
     <Authors>Sleddie</Authors>
     <Copyright>Copyright (c) 2026 Sleddie</Copyright>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -12,7 +12,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <RepositoryUrl>https://github.com/Sleddie/CodaQue.Dbms</RepositoryUrl>
-    <PackageReleaseNotes># v1.0
+    <PackageReleaseNotes># v1.0.1
 DBMS provider adapter for Microsoft SQL Server provider.
 Multiple target frameworks supported.</PackageReleaseNotes>
     <PackageTags>codaque;sql;database;dbms;database-provider;sqlserver;sqlclient</PackageTags>
