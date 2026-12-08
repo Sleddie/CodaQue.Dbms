@@ -67,7 +67,6 @@ namespace CodaQue.Dbms.PostgreSql
 #if NET5_0_OR_GREATER
             var connectionStringBuilder = GetDbConnectionStringBuilder();
 #else
-
             if (!(GetDbConnectionStringBuilder() is NpgsqlConnectionStringBuilder connectionStringBuilder))
                 return "";
 #endif
