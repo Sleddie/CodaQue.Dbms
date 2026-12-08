@@ -38,7 +38,7 @@ Provides unified Microsoft SQL Server provider functionality implementing the `D
 | **.NET Standard 2.1** |  |  | + |  |  |
 | **.NET Standard 2.0\*\*** |  |  | + |  |  |
 | **.NET Standard 1.2\*\*** |  |  |  |  | 4.8.6 |
-| ~~**.NET Standard 1.0**~~ |  |  |  |  |  |
+| ~~**.NET Standard 1.0\*\***~~ |  |  |  |  |  |
 
 \*\* is not supported.  
 

@@ -32,12 +32,12 @@ Provides unified PostgreSQL provider functionality implementing the `DbmsProvide
 | **.NET 5.0** |  |  |  | + |  |
 | **.NET Core 3.0** |  |  |  | + |  |
 | **.NET Core 2.0\*\*** |  |  |  | + |  |
-| ~~**.NET Core 1.0**~~ |  |  |  |  |  |
+| ~~**.NET Core 1.0\*\***~~ |  |  |  |  |  |
 | **.NET Framework 4.6.1\*\*** |  |  |  | + |  |
 | **.NET Framework 4.5\*\*** |  |  |  |  | + |
 | **.NET Standard 2.1** |  |  |  | + |  |
 | **.NET Standard 2.0\*\*** |  |  |  | + |  |
-| ~~**.NET Standard 1.0**~~ |  |  |  |  |  |
+| ~~**.NET Standard 1.0\*\***~~ |  |  |  |  |  |
 
 \*\* is not supported.  
 
@@ -45,4 +45,4 @@ Provides unified PostgreSQL provider functionality implementing the `DbmsProvide
 
 ### License
 
-Licensed under the MIT License. See [LICENSE.md](LICENSE.md) for details.   
+Licensed under the MIT License. See [LICENSE.md](LICENSE.md) for details.  
