@@ -39,13 +39,11 @@ namespace CodaQue.Dbms.PostgreSql
             {
                 parameters.Port = 5432;
                 validationMessage += $"Port is not specified. The default port 5432 will be used.";
-                isValid = false;
             }
 
             if (string.IsNullOrWhiteSpace(parameters.Database))
             {
-                parameters.Database = "postgres";
-                validationMessage += $"Database name is not specified. The default database \'postgres\' name will be used.";
+                validationMessage += $"Database name is not specified.";
                 isValid = false;
             }
 
@@ -53,7 +51,6 @@ namespace CodaQue.Dbms.PostgreSql
             {
                 parameters.Username = "postgres";
                 validationMessage += $"User name is not specified. The default username \'postgres\' will be used.";
-                isValid = false;
             }
 
             return isValid;
