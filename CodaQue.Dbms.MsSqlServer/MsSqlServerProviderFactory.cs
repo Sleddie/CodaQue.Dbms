@@ -38,26 +38,66 @@ namespace CodaQue.Dbms.MsSqlServer
                     $"in the {parameters.DataSource} property.{Environment.NewLine}";
                 isValid = false;
             }
-
-            if (parameters.Port is null || parameters.Port < 0)
+            else
             {
-                parameters.Port = 1433;
-                validationMessage += $"Port is not specified. The default port 1433 will be used.";
-                isValid = false;
+                int? portFromDatasource = null;
+                int commaIndex = parameters.DataSource.LastIndexOf(',');
+
+                if (commaIndex > 0)
+                {
+                    int datasourceLength = parameters.DataSource.Length;
+                    string portString = parameters.DataSource.Substring(commaIndex, datasourceLength - commaIndex);
+
+                    if (int.TryParse(portString, out int portValue)
+                        && portValue >= 1 && portValue <= 65535)
+                    {
+                        portFromDatasource = portValue;
+                    }
+                    else
+                    {
+                        validationMessage += $"Incorrect port value in {nameof(parameters.DataSource)}.{Environment.NewLine}";
+                        isValid = false;
+                    }
+                }
+                else
+                {
+                    if (parameters.Port is null)
+                    {
+                        parameters.Port = 1433;
+                        validationMessage += $"Port is not specified. The default port 1433 will be used.{Environment.NewLine}";
+                    }
+
+                    if (parameters.Port >= 1 && parameters.Port <= 65535)
+                    {
+                        parameters.DataSource += $",{parameters.Port}";
+                    }
+                    else
+                    {
+                        validationMessage += $"Port is not correct, should be a value between 1 and 65535.{Environment.NewLine}";
+                        isValid = false;
+                    }
+                }
+
+                if (!(portFromDatasource is null) && portFromDatasource != parameters.Port)
+                {
+                    if (!(parameters.Port is null))
+                    {
+                        validationMessage += $"The port from {nameof(parameters.DataSource)}={portFromDatasource} and {nameof(parameters.Port)}={parameters.Port} are different. The port will be {portFromDatasource}.{Environment.NewLine}";
+                    }
+
+                    parameters.Port = portFromDatasource;
+                }
             }
 
             if (string.IsNullOrWhiteSpace(parameters.Database))
             {
-                parameters.Database = "master";
-                validationMessage += $"Database name is not specified. The default database \'master\' name will be used.";
+                validationMessage += $"Database name is not specified.{Environment.NewLine}";
                 isValid = false;
             }
 
             if (string.IsNullOrWhiteSpace(parameters.Username))
             {
-                parameters.Username = "sa";
-                validationMessage += $"User name is not specified. The default username \'sa\' will be used.";
-                isValid = false;
+                validationMessage += $"User name is not specified. Windows Authentication will be used.{Environment.NewLine}";
             }
 
             return isValid;
@@ -78,8 +118,16 @@ namespace CodaQue.Dbms.MsSqlServer
 
             connectionStringBuilder.DataSource = parameters.DataSource;
             connectionStringBuilder.InitialCatalog = parameters.Database;
-            connectionStringBuilder.UserID = parameters.Username;
-            connectionStringBuilder.Password = parameters.Password;
+            
+            if (string.IsNullOrEmpty(parameters.Username))
+            {
+                connectionStringBuilder.IntegratedSecurity = true;
+            }
+            else
+            {
+                connectionStringBuilder.UserID = parameters.Username;
+                connectionStringBuilder.Password = parameters.Password;
+            }
 
             if (parameters.Timeout is int connectionTimeout)
                 connectionStringBuilder.ConnectTimeout = connectionTimeout;
