@@ -63,8 +63,9 @@ namespace CodaQue.Dbms.MsSqlServer
                 {
                     if (parameters.Port is null)
                     {
-                        parameters.Port = 1433;
-                        validationMessage += $"Port is not specified. The default port 1433 will be used.{Environment.NewLine}";
+                        int defaultPort = 1433;
+                        parameters.Port = defaultPort;
+                        validationMessage += $"Port is not specified. The default port {defaultPort} will be used.{Environment.NewLine}";
                     }
 
                     if (parameters.Port >= 1 && parameters.Port <= 65535)
