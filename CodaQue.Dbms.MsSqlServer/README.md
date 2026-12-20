@@ -19,8 +19,10 @@ Provides unified Microsoft SQL Server provider functionality implementing the `D
 |---|---:|
 | [CodaQue.Connect](https://www.nuget.org/packages/CodaQue.Connect) | 1.0.2 |
 | [Microsoft.Data.SqlClient](https://www.nuget.org/packages/Microsoft.Data.SqlClient#versions-body-tab)\* | 5.2.3; 6.1.8; 7.1.2; 8.0.0 |
+| [Microsoft.Bcl.Cryptography](https://www.nuget.org/packages/Microsoft.Bcl.Cryptography)\*\* | 10.0.16 |
 
 \* The SqlClient version depends on the target framework.  
+\*\* The SqlClient 8.0.0 has a vulnerable version of the Microsoft.Bcl.Cryptography (10.0.15) as its dependency.  
 
 #### Microsoft.Data.SqlClient version by target framework
 
