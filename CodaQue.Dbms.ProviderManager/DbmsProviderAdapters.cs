@@ -1,5 +1,4 @@
-﻿using EcoSQL.Dbms; // intermediate
-using CodaQue.Dbms.MsSqlServer;
+﻿using CodaQue.Dbms.MsSqlServer;
 using CodaQue.Dbms.PostgreSql;
 using System.Data.Common;
 

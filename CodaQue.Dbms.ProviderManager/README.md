@@ -20,8 +20,8 @@ Supports the following database management system providers:
 
 | Package | Version |
 |---|---:|
-| [CodaQue.Dbms.PostgreSql](https://www.nuget.org/packages/CodaQue.Dbms.PostgreSql) | 1.0.1 |
-| [CodaQue.Dbms.MsSqlServer](https://www.nuget.org/packages/CodaQue.Dbms.MsSqlServer) | 1.0.1 |
+| [CodaQue.Dbms.PostgreSql](https://www.nuget.org/packages/CodaQue.Dbms.PostgreSql) | 1.0.2 |
+| [CodaQue.Dbms.MsSqlServer](https://www.nuget.org/packages/CodaQue.Dbms.MsSqlServer) | 1.0.2 |
 
 ---
 

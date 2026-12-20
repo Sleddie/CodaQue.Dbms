@@ -19,8 +19,8 @@ Supports PostgreSQL and Microsoft SQL Server DBMS providers.</PackageReleaseNote
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CodaQue.Dbms.MsSqlServer" Version="1.0.1" />
-    <PackageReference Include="CodaQue.Dbms.PostgreSql" Version="1.0.1" />
+    <PackageReference Include="CodaQue.Dbms.MsSqlServer" Version="1.0.2" />
+    <PackageReference Include="CodaQue.Dbms.PostgreSql" Version="1.0.2" />
   </ItemGroup>
 
   <ItemGroup>
