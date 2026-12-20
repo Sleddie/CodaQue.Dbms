@@ -17,12 +17,12 @@ Provides unified Microsoft SQL Server provider functionality implementing the `D
 
 | Package | Version |
 |---|---:|
-| [EcoSQL.Connect](https://www.nuget.org/packages/EcoSQL.Connect) | 2.0.1 |
+| [CodaQue.Connect](https://www.nuget.org/packages/CodaQue.Connect) | 1.0.2 |
 | [Microsoft.Data.SqlClient](https://www.nuget.org/packages/Microsoft.Data.SqlClient#versions-body-tab)\* | 5.2.3; 6.1.8; 7.1.2; 8.0.0 |
 
 \* The SqlClient version depends on the target framework.  
 
-##### Microsoft.Data.SqlClient version by target framework
+#### Microsoft.Data.SqlClient version by target framework
 
 | Framework \\ SqlClient version | 8.0.0 | 7.1.2 | 6.1.8 | 5.2.3 | System.Data.SqlClient |
 |---|---|---|---|---|---|

@@ -1,6 +1,4 @@
-﻿//using CodaQue.Connect;
-using EcoSQL.Connect; // intermediate
-using EcoSQL.Dbms; // intermediate
+﻿using CodaQue.Connect;
 using System;
 using System.Data.Common;
 #if NETCOREAPP2_0_OR_GREATER || NET462_OR_GREATER || NETSTANDARD2_0_OR_GREATER

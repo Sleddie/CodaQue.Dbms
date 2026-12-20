@@ -19,7 +19,7 @@ Multiple target frameworks supported.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
-	<PackageReference Include="EcoSQL.Connect" Version="2.0.1" />
+	<PackageReference Include="CodaQue.Connect" Version="1.0.2" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp'">

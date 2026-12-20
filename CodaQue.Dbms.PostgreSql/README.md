@@ -17,12 +17,12 @@ Provides unified PostgreSQL provider functionality implementing the `DbmsProvide
 
 | Package | Version |
 |---|---:|
-| [EcoSQL.Connect](https://www.nuget.org/packages/EcoSQL.Connect) | 2.0.1 |
+| [CodaQue.Connect](https://www.nuget.org/packages/CodaQue.Connect) | 1.0.2 |
 | [Npgsql](https://www.nuget.org/packages/Npgsql#versions-body-tab)\* | 8.0.9; 9.0.5; 10.0.4; 11.0.0 |
 
 \* The Npgsql version [depends on the target framework](#npgsql-version-by-target-framework).  
 
-##### Npgsql version by target framework
+#### Npgsql version by target framework
 
 | Framework \\ Npgsql version | 11.0.0 | 10.0.4 | 9.0.5 | 8.0.9 | 4.0.17 |
 |---|---|---|---|---|---|

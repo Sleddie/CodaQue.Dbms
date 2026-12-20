@@ -1,6 +1,4 @@
-﻿//using CodaQue.Connect;
-using EcoSQL.Connect; // intermediate
-using EcoSQL.Dbms; // intermediate
+﻿using CodaQue.Connect;
 using Npgsql;
 using System;
 using System.Data.Common;
