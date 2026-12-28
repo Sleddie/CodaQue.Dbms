@@ -2,7 +2,7 @@
 includes:
 - CodaQue.Dbms.PostgreSql (provides unified PostgreSQL provider functionality. See [CodaQue.Dbms.PostgreSql\README.md](CodaQue.Dbms.PostgreSql/README.md);
 - CodaQue.Dbms.MsSqlServer (provides unified Microsoft SQL Server provider functionality. See [CodaQue.Dbms.MsSqlServer\README.md](CodaQue.Dbms.MsSqlServer/README.md)).
-- CodaQue.Dbms.ProviderManager (Aggregates supported DBMS provider adapters. See [CodaQue.Dbms.ProviderManager\README.md](CodaQue.Dbms.ProviderManager/README.md));
+- CodaQue.Dbms.ProviderManager (aggregates supported DBMS provider adapters. See [CodaQue.Dbms.ProviderManager\README.md](CodaQue.Dbms.ProviderManager/README.md));
 
 ---
 
